@@ -18,7 +18,7 @@ The repository holds the whole project, one folder per stage:
 |---|---|
 | Source code — front-end | `client/` (React + Vite) |
 | Source code — back-end | `server/` (Node.js + Express, data persisted in `server/data/state.json`) |
-| Demo video (front-end ⇄ back-end ⇄ data, 1 min 30) | `livrables/Groupe9_Projet_Web_Demo.mp4` |
+| Demo video with French voice-over (front-end ⇄ back-end ⇄ data, 2 min 20) | `livrables/Groupe9_Projet_Web_Demo.mp4` |
 | Project presentation (PowerPoint, French) | `livrables/Groupe9_Projet_Web_Presentation.pptx` |
 
 ## 1. Technologies
