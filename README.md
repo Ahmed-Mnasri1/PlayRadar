@@ -12,6 +12,15 @@ The repository holds the whole project, one folder per stage:
 | **Objectif 3** — first app | `objectif3-next/` | Next.js / React version (Home, Search, Game, Wishlist + mock REST API). See [`objectif3-next/README.md`](objectif3-next/README.md). |
 | **Objectif 4** — final app | `client/` + `server/` (repository root) | The current React + Vite front-end and Node/Express back-end described below. |
 
+### Final deliverables
+
+| Deliverable | Where |
+|---|---|
+| Source code — front-end | `client/` (React + Vite) |
+| Source code — back-end | `server/` (Node.js + Express, data persisted in `server/data/state.json`) |
+| Demo video (front-end ⇄ back-end ⇄ data, 1 min 30) | `livrables/Groupe9_Projet_Web_Demo.mp4` |
+| Project presentation (PowerPoint, French) | `livrables/Groupe9_Projet_Web_Presentation.pptx` |
+
 ## 1. Technologies
 
 | Layer | Choice | Why |
@@ -87,7 +96,7 @@ Optional configuration: copy `server/.env.example` to `server/.env` (port, refre
 ```
 prototype/              clickable HTML/CSS/JS design prototype (French), 4 pages
 presentation/           slide deck (GSAP + three.js)
-livrables/              submitted deliverables (deck as PDF, zipped prototype + deck)
+livrables/              deliverables: Objectif 2 deck (PDF), Objectif 3 app (zip), final presentation (pptx), demo video (mp4)
 tools/                  Steam data fetch, icons, screenshots, PDF export for the prototype and deck
 PlayRadar-site-et-presentation/  prototype + deck packaged for submission (also zipped)
 objectif3-next/         Objectif 3: Next.js app (app/, lib/, data/, public/, tests/)

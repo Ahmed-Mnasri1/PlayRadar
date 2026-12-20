@@ -7,7 +7,20 @@ import reactHooks from "eslint-plugin-react-hooks";
 import prettier from "eslint-config-prettier";
 
 export default [
-  { ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**", "prototype/**", "presentation/**", "tools/**", "livrables/**", "server/data/**", "objectif3-next/**", "PlayRadar-site-et-presentation/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/.next/**",
+      "**/node_modules/**",
+      "prototype/**",
+      "presentation/**",
+      "tools/**",
+      "livrables/**",
+      "server/data/**",
+      "objectif3-next/**",
+      "PlayRadar-site-et-presentation/**",
+    ],
+  },
   js.configs.recommended,
   {
     files: ["client/**/*.{js,jsx}"],
