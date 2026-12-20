@@ -61,7 +61,7 @@ The table records what can be verified from the current repository. “Partial�
 | Testing / accessibility / performance | 🟡 Partial | Three Node tests pass; production build succeeds; browser smoke checks cover search, currency, wishlist, and API responses. Accessibility and performance review remain. |
 | README / launch procedure | ✅ Updated | Root README documents Node/npm setup, dev/build commands, features, API routes, and mock-data limitations. |
 | Git / sharing | 🟡 Remote configured | Local `main` has an `origin` remote; teammate access and whether latest changes have been pushed are not verified. |
-| Submission archive | ✅ Prepared and clean-checked | `livrables/Groupe9_Projet_Web_Objectif3.zip` includes the app, required assets, README, lockfile, tests, mock API data, and data-export sources. A clean extraction installed, tested, exported data, built, and served the app. |
+| Submission archive | ✅ Prepared and clean-checked | `livrables/previous-objectives/Groupe9_Projet_Web_Objectif3.zip` includes the app, required assets, README, lockfile, tests, mock API data, and data-export sources. A clean extraction installed, tested, exported data, built, and served the app. |
 
 ### Overall assessment
 
@@ -134,7 +134,7 @@ flowchart LR
 
 - [x] Update the root README with the framework, prerequisites, install/run commands, features, data/API approach, and known limitations.
 - [x] Include the lockfile and required source/assets; exclude dependencies/build output and machine-specific files.
-- [x] Create `livrables/Groupe9_Projet_Web_Objectif3.zip`.
+- [x] Create `livrables/previous-objectives/Groupe9_Projet_Web_Objectif3.zip`.
 - [x] Extract the archive into a clean folder, install dependencies, regenerate data, run tests/build, and verify the production site/API respond.
 - [ ] Push the final branch/commit and verify the shared repository contains the exact version being submitted.
 

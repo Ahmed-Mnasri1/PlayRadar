@@ -164,8 +164,8 @@ The Steam data, screenshot and PDF tools live in `../tools/`. For the repository
 
 ## 📁 Related deliverables
 
-- [Next.js application — Objective 3 archive](../livrables/Groupe9_Projet_Web_Objectif3.zip)
-- [PDF presentation — Objective 2](../livrables/Groupe9_Projet_Web_Objectif2.pdf)
+- [Next.js application — Objective 3 archive](../livrables/previous-objectives/Groupe9_Projet_Web_Objectif3.zip)
+- [PDF presentation — Objective 2](../livrables/previous-objectives/Groupe9_Projet_Web_Objectif2.pdf)
 - [Animated presentation](../presentation/index.html)
 - [HTML prototype](../prototype/index.html)
 - [Phase 3 report and checklist](PHASE-3-REPORT.md)

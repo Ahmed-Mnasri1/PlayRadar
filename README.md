@@ -10,7 +10,7 @@ The repository holds the whole project, one folder per stage:
 
 | Stage | Folder | What it is |
 |---|---|---|
-| **Objective 2** — design | `prototype/`, `presentation/`, `tools/`, `livrables/` | Clickable HTML/CSS/JS prototype (French UI), slide deck, the scripts that built them, and the submitted deliverables (`livrables/` = deliverables). `PlayRadar-site-et-presentation/` (and its `.zip`) is the same prototype + deck packaged for submission. |
+| **Objective 2** — design | `prototype/`, `presentation/`, `tools/`, `livrables/` | Clickable HTML/CSS/JS prototype (French UI), slide deck, the scripts that built them, and the earlier submissions (`livrables/previous-objectives/`). `PlayRadar-site-et-presentation/` (and its `.zip`) is the same prototype + deck packaged for submission. |
 | **Objective 3** — first app | `objectif3-next/` | Next.js / React version (Home, Search, Game, Wishlist + mock REST API). See [`objectif3-next/README.md`](objectif3-next/README.md). |
 | **Objective 4** — final app | `client/` + `server/` (repository root) | The current React + Vite front-end and Node/Express back-end described below. |
 
@@ -91,7 +91,7 @@ npm run format       # Prettier (format:check to verify only)
 
 Optional configuration: copy `server/.env.example` to `server/.env` (port, refresh interval, `GGDEALS_API_KEY`, `STEAM_LIVE=0` to work offline).
 
-**Prototype and slide deck** (static, no install needed): open `prototype/index.html` or `presentation/index.html` in a browser. The scripts that produced them live in `tools/` (`cd tools && npm install`, then `npm run games` to fetch Steam data and covers, `npm run icons`, `npm run shots` for the deck screenshots, `npm run pdf` to export the deck to `livrables/`).
+**Prototype and slide deck** (static, no install needed): open `prototype/index.html` or `presentation/index.html` in a browser. The scripts that produced them live in `tools/` (`cd tools && npm install`, then `npm run games` to fetch Steam data and covers, `npm run icons`, `npm run shots` for the deck screenshots, `npm run pdf` to export the deck to `livrables/previous-objectives/`).
 
 **Objective 3 Next.js app** (separate install): `cd objectif3-next && npm install && npm run dev` → http://localhost:3000 (`npm test`, `npm run build`, `npm run data:export` to regenerate `data/games.json` from the prototype).
 
@@ -100,7 +100,8 @@ Optional configuration: copy `server/.env.example` to `server/.env` (port, refre
 ```
 prototype/              clickable HTML/CSS/JS design prototype (French), 4 pages
 presentation/           slide deck (GSAP + three.js)
-livrables/              deliverables: Objective 2 deck (PDF), Objective 3 app (zip), final presentation (pptx), demo video (mp4), final deliverables (zip)
+livrables/              final deliverables: demo video (mp4), presentation (pptx), all-in-one archive (zip)
+  previous-objectives/  earlier submissions: Objective 2 deck (PDF), Objective 3 app (zip)
 tools/                  Steam data fetch, icons, screenshots, PDF export for the prototype and deck
 PlayRadar-site-et-presentation/  prototype + deck packaged for submission (also zipped)
 objectif3-next/         Objective 3: Next.js app (app/, lib/, data/, public/, tests/)

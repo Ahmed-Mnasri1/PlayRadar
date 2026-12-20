@@ -1,5 +1,5 @@
 // Exporte la présentation en PDF (une diapositive = une page 1920 × 1080).
-//   cd tools && npm run pdf            → livrables/Groupe9_Projet_Web_Objectif2.pdf
+//   cd tools && npm run pdf            → livrables/previous-objectives/Groupe9_Projet_Web_Objectif2.pdf
 //   node export-pdf.mjs --png <dossier> → aperçus PNG de chaque diapositive (contrôle visuel)
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
@@ -28,8 +28,8 @@ if (pngDir) {
   }
   console.log(slides.length, 'aperçus →', pngDir);
 } else {
-  mkdirSync(path.join(ROOT, 'livrables'), { recursive: true });
-  const out = path.join(ROOT, 'livrables/Groupe9_Projet_Web_Objectif2.pdf');
+  mkdirSync(path.join(ROOT, 'livrables/previous-objectives'), { recursive: true });
+  const out = path.join(ROOT, 'livrables/previous-objectives/Groupe9_Projet_Web_Objectif2.pdf');
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: out, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
   console.log('PDF →', out);
