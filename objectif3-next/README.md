@@ -1,173 +1,175 @@
 # 🎮 PlayRadar
 
-> **Le bon jeu, au bon prix, au bon moment.**
+> **The right game, at the right price, at the right time.**
 >
-> PlayRadar rassemble les informations utiles avant l’achat d’un jeu : offres, éditions, données clés et prix, avec un parcours simple pour rechercher, comparer et garder ses favoris.
+> PlayRadar gathers what you need to know before buying a game: offers, editions, key facts and prices, with a simple flow to search, compare and keep your favourites.
 
-**Projet Web · Groupe 9 · Sup’Com** · **Application actuelle :** Next.js / React · **Langue de l’interface :** français
+**Web Project · Group 9 · Sup’Com** · **This app (Objective 3):** Next.js / React · **Interface language:** French
 
 ---
 
-## En un coup d’œil
+## At a glance
 
 | | |
 |---|---|
-| 🎯 **Pour qui ?** | Les joueurs qui veulent comparer avant d’acheter et suivre les jeux qui les intéressent. |
-| 💡 **Le problème visé** | Les prix et informations d’un jeu sont dispersés entre plusieurs boutiques et pages. |
-| 🧭 **La réponse PlayRadar** | Un même endroit pour explorer le catalogue, examiner une fiche et conserver une liste personnelle. |
-| 🧪 **État du projet** | Démonstrateur fonctionnel. Certains prix et historiques sont simulés ; ce n’est pas encore un comparateur connecté en continu. |
+| 🎯 **Who is it for?** | Players who want to compare before buying and follow the games they care about. |
+| 💡 **The problem** | A game's prices and information are scattered across several stores and pages. |
+| 🧭 **PlayRadar's answer** | One place to explore the catalogue, examine a game page and keep a personal list. |
+| 🧪 **Project status** | Working demonstrator. Some prices and histories are simulated; it is not yet a continuously connected comparator. |
 
-## Comment le site est organisé
+## How the site is organised
 
 ```mermaid
 flowchart LR
-  H[Accueil] --> S[Recherche et filtres]
-  S --> G[Fiche jeu]
-  G --> W[Ma liste]
+  H[Home] --> S[Search and filters]
+  S --> G[Game page]
+  G --> W[My list]
   H --> G
   W --> G
 ```
 
-### 🏠 Accueil — `/`
+### 🏠 Home — `/`
 
-Une porte d’entrée vers le catalogue : jeux mis en avant, offres de la démo, sorties à venir et accès direct à la recherche.
+An entry point to the catalogue: featured games, demo deals, upcoming releases and direct access to search.
 
-### 🔎 Recherche — `/search`
+### 🔎 Search — `/search`
 
-Le catalogue peut être parcouru avec une recherche textuelle et des filtres :
+The catalogue can be browsed with a text search and filters:
 
-- plateforme ;
-- prix maximum ;
-- promotions ;
-- jeux déjà sortis ou à venir ;
-- ordre de tri.
+- platform;
+- maximum price;
+- deals;
+- released or upcoming games;
+- sort order.
 
-Les résultats ouvrent la fiche correspondante. L’URL conserve les critères pour qu’une recherche filtrée puisse être partagée ou rouverte.
+Results open the matching game page. The URL keeps the criteria, so a filtered search can be shared or reopened.
 
-### 🎮 Fiche jeu — `/games/<id>`
+### 🎮 Game page — `/games/<id>`
 
-Une page regroupe les informations disponibles sur le jeu : studio, éditeur, plateformes, classification, éditions, offres par boutique et description. Les jeux disposant de données d’historique affichent aussi un graphique de démonstration.
+One page gathers what is known about the game: studio, publisher, platforms, rating, editions, offers per store and description. Games with history data also show a demo chart.
 
-### ❤️ Ma liste — `/wishlist`
+### ❤️ My list — `/wishlist`
 
-La liste permet d’ajouter/retirer un jeu, de définir une cible de prix et de mettre une alerte locale en pause ou en marche. Les données sont conservées dans le stockage du navigateur : elles ne suivent pas l’utilisateur sur un autre appareil.
+The list lets you add or remove a game, set a target price, and pause or resume a local alert. Data is kept in the browser's storage: it does not follow the user to another device.
 
 ---
 
-## 🔍 Voir le site par soi-même
+## 🔍 Try the site yourself
 
-L’application Next.js doit être servie par Node.js. **Ne pas ouvrir `app/page.js` ou un fichier de l’application dans le navigateur** : le serveur gère les routes et l’API.
+The Next.js application must be served by Node.js. **Do not open `app/page.js` or any application file directly in the browser**: the server handles the routes and the API.
 
-1. Installer **Node.js 20.9+** et npm.
-2. Depuis le dossier `objectif3-next/` du dépôt, ouvrir un terminal et exécuter :
+1. Install **Node.js 20.9+** and npm.
+2. From the repository's `objectif3-next/` folder, open a terminal and run:
 
    ```bash
    npm install
    npm run dev
    ```
 
-3. Garder ce terminal ouvert. Ouvrir **http://localhost:3000** (ou l’adresse que Next.js affiche si le port est déjà utilisé).
-4. Essayer le parcours ci-dessous :
+3. Keep that terminal open. Open **http://localhost:3000** (or the address Next.js prints if the port is already in use).
+4. Try this flow:
 
-   **Accueil → rechercher “Red Dead Redemption 2” → ouvrir sa fiche → ajouter à Ma liste → régler une cible → changer EUR/DT.**
+   **Home → search for “Red Dead Redemption 2” → open its page → add it to My list → set a target → switch EUR/DT.**
 
-### Ce qu’il faut observer
+### What to look for
 
-- 🔎 La recherche et les filtres mettent à jour les résultats sans recharger toute l’application.
-- 🎮 La fiche détaille les offres, les éditions et les informations du jeu.
-- ❤️ L’ajout à la liste est visible dans l’en-tête et survit à la navigation ou à un rechargement du même navigateur.
-- 💱 Le bouton **€ / DT** adapte l’affichage des prix. Le taux de conversion est une approximation fixe pour la maquette.
-- ⚠️ Les alertes ne sont pas des notifications réelles : aucun e-mail n’est envoyé.
+- 🔎 Search and filters update the results without reloading the whole application.
+- 🎮 The game page details the offers, editions and game information.
+- ❤️ Adding to the list shows in the header and survives navigation or a reload in the same browser.
+- 💱 The **€ / DT** button changes how prices are displayed. The conversion rate is a fixed approximation for the mock-up.
+- ⚠️ Alerts are not real notifications: no email is sent.
 
-Le serveur s’arrête lorsque l’on ferme le terminal. Pour relancer le site, reprendre `npm run dev`. Les liens internes ne fonctionneront plus tant qu’aucun serveur n’est lancé.
+The server stops when the terminal is closed. To start the site again, run `npm run dev`. Internal links won't work while no server is running.
 
 ---
 
-## ⚙️ Comment les données circulent
+## ⚙️ How data flows
 
 ```mermaid
 flowchart LR
-  V[Visiteur] --> UI[Interface Next.js]
-  UI --> API[API locale de démonstration]
+  V[Visitor] --> UI[Next.js interface]
+  UI --> API[Local demo API]
   API --> JSON[(data/games.json)]
-  UI --> LS[(Stockage local du navigateur)]
+  UI --> LS[(Browser local storage)]
 ```
 
-| Élément | Rôle |
+| Item | Role |
 |---|---|
-| `app/` | Pages, composants partagés et routes API de Next.js. |
-| `lib/games.js` | Recherche et filtrage du catalogue. |
-| `data/games.json` | Fixture de 14 jeux consommée par l’application et l’API de démonstration. |
-| `public/assets/` | Polices, styles, jaquettes et visuels réutilisés depuis le prototype. |
-| `app/api/games/route.js` | `GET /api/games` : catalogue filtrable (`q`, `platform`, `genre`, `maxPrice`, `promos`, `sort`). |
-| `app/api/games/[id]/route.js` | `GET /api/games/:id` : détail d’un jeu ou réponse 404 si l’identifiant est inconnu. |
+| `app/` | Pages, shared components and Next.js API routes. |
+| `lib/games.js` | Catalogue search and filtering. |
+| `data/games.json` | 14-game fixture used by the application and the demo API. |
+| `public/assets/` | Fonts, styles, covers and visuals reused from the prototype. |
+| `app/api/games/route.js` | `GET /api/games`: filterable catalogue (`q`, `platform`, `genre`, `maxPrice`, `promos`, `sort`). |
+| `app/api/games/[id]/route.js` | `GET /api/games/:id`: one game's details, or a 404 response if the id is unknown. |
 
-Les jeux sont issus d’un relevé Steam effectué le **7 novembre 2026**. Les prix Steam sont identifiés dans la fiche ; les prix des autres boutiques et les historiques ne sont pas des mesures en direct. La liste et les réglages sont conservés localement, sans compte utilisateur ni base de données distante.
-
----
-
-## ✅ Fonctionnalités disponibles maintenant
-
-- Interface Next.js avec quatre parcours navigables.
-- Recherche, filtres et tri du catalogue.
-- Fiches de jeux avec prix, éditions et informations descriptives.
-- Comparaison EUR/DT avec taux indicatif.
-- Wishlist locale, cible de prix et état d’alerte local.
-- API de démonstration pour lister/rechercher les jeux ou récupérer une fiche.
-- Prototype de conception et présentation Objectif 02 conservés dans le dépôt.
-
-## 🛣️ Pistes pour la suite — pas encore implémentées
-
-Ces éléments prolongent la vision du prototype et le périmètre pédagogique. Ils ne sont **pas** des fonctions que l’application actuelle fournit déjà.
-
-### Priorité 1 · Des prix réellement suivis
-
-- Connecter plusieurs sources officielles plutôt que d’utiliser des offres de démonstration.
-- Automatiser les relevés et enregistrer les historiques réels.
-- Ajouter une base de données pour conserver jeux, boutiques, offres et dates de relevé.
-
-### Priorité 2 · Des alertes utiles au quotidien
-
-- Comptes utilisateurs et liste synchronisée entre appareils.
-- Notifications réellement envoyées lorsqu’un prix passe sous la cible.
-- Préférences de devise et de notification associées au compte.
-
-### Priorité 3 · Compléter l’arborescence du prototype
-
-- Pages dédiées aux promotions et au calendrier des sorties.
-- Guide d’achat depuis la Tunisie.
-- Connexion, profil et préférences.
-- Actualités de jeux et enrichissement progressif des fiches.
-
-La suite devra garder une distinction claire entre prix **mesurés**, données **estimées** et données **simulées**.
+The games come from a Steam snapshot taken on **7 November 2026**. Steam prices are labelled on the game page; other stores' prices and the histories are not live measurements. The list and settings are stored locally, with no user account and no remote database.
 
 ---
 
-## 🧪 Vérification locale
+## ✅ Features available now
 
-Depuis la racine du projet :
+- Next.js interface with four navigable flows.
+- Catalogue search, filters and sorting.
+- Game pages with prices, editions and descriptive information.
+- EUR/DT comparison with an indicative rate.
+- Local wishlist, target price and local alert state.
+- Demo API to list/search games or fetch one game page.
+- Design prototype and Objective 2 presentation kept in the repository.
+
+## 🛣️ Ideas for later — not implemented yet
+
+These items extend the prototype's vision and the course scope. They are **not** features the current application already provides.
+
+### Priority 1 · Prices that are really tracked
+
+- Connect several official sources instead of using demo offers.
+- Automate price checks and record real histories.
+- Add a database to keep games, stores, offers and check dates.
+
+### Priority 2 · Alerts that are useful day to day
+
+- User accounts and a list synced across devices.
+- Notifications actually sent when a price drops below the target.
+- Currency and notification preferences tied to the account.
+
+### Priority 3 · Complete the prototype's site map
+
+- Dedicated pages for deals and the release calendar.
+- A buying guide for Tunisia.
+- Sign-in, profile and preferences.
+- Game news and gradually richer game pages.
+
+Future work must keep a clear distinction between **measured** prices, **estimated** data and **simulated** data.
+
+> These were later delivered in the final application (Objective 4, at the repository root): live Steam prices in 9 regions, a real backend with persistent data, server-side lists and live price alerts. See the [main README](../README.md).
+
+---
+
+## 🧪 Local checks
+
+From the `objectif3-next/` folder:
 
 ```bash
 npm test
 npm run build
 ```
 
-Pour servir ensuite la version de production, après le build :
+To then serve the production version, after the build:
 
 ```bash
 npm run start
 ```
 
-Les outils de génération de données Steam, de captures et de PDF se trouvent dans `../tools/`. Pour la vue d’ensemble du dépôt, revenir au [README principal](../README.md).
+The Steam data, screenshot and PDF tools live in `../tools/`. For the repository overview, go back to the [main README](../README.md).
 
-## 📁 Livrables associés
+## 📁 Related deliverables
 
-- [Application Next.js — archive Objectif 03](../livrables/Groupe9_Projet_Web_Objectif3.zip)
-- [Présentation PDF — Objectif 02](../livrables/Groupe9_Projet_Web_Objectif2.pdf)
-- [Présentation animée](../presentation/index.html)
-- [Prototype HTML](../prototype/index.html)
-- [Rapport Phase 3 et checklist](PHASE-3-REPORT.md)
+- [Next.js application — Objective 3 archive](../livrables/Groupe9_Projet_Web_Objectif3.zip)
+- [PDF presentation — Objective 2](../livrables/Groupe9_Projet_Web_Objectif2.pdf)
+- [Animated presentation](../presentation/index.html)
+- [HTML prototype](../prototype/index.html)
+- [Phase 3 report and checklist](PHASE-3-REPORT.md)
 
 ---
 
-*Projet étudiant. Les marques, jaquettes et visuels de jeux restent la propriété de leurs ayants droit. Les données et prix de démonstration ne constituent pas une offre commerciale.*
+*Student project. Game brands, covers and visuals remain the property of their owners. Demo data and prices are not a commercial offer.*

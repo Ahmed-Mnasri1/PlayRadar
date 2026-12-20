@@ -1,6 +1,8 @@
 # PlayRadar — video game price comparison
 
-Projet Web · SUP'COM 2026–2027 · **Groupe 9** — Ahmed Mnasri and Yessine Rekik
+Web Project · SUP'COM 2026–2027 · **Group 9** — Ahmed Mnasri and Yessine Rekik
+
+**Repository:** https://github.com/Ahmed-Mnasri1/PlayRadar
 
 PlayRadar compares video game prices across **official stores** (prices depend on the buyer's **region**) and **key shops** (one **global** price, whatever the region). Everything is displayed in **US dollars**, and prices update **automatically** while you watch. The UI is in English. Inspired by [SteamDB](https://steamdb.info/) (regional prices, price history, price-change feed) and [gg.deals](https://gg.deals/) (official stores vs. keyshops, historical lows, verdict).
 
@@ -8,9 +10,9 @@ The repository holds the whole project, one folder per stage:
 
 | Stage | Folder | What it is |
 |---|---|---|
-| **Objectif 2** — design | `prototype/`, `presentation/`, `tools/`, `livrables/` | Clickable HTML/CSS/JS prototype (French), slide deck, the scripts that built them, and the submitted deliverables. `PlayRadar-site-et-presentation/` (and its `.zip`) is the same prototype + deck packaged for submission. |
-| **Objectif 3** — first app | `objectif3-next/` | Next.js / React version (Home, Search, Game, Wishlist + mock REST API). See [`objectif3-next/README.md`](objectif3-next/README.md). |
-| **Objectif 4** — final app | `client/` + `server/` (repository root) | The current React + Vite front-end and Node/Express back-end described below. |
+| **Objective 2** — design | `prototype/`, `presentation/`, `tools/`, `livrables/` | Clickable HTML/CSS/JS prototype (French UI), slide deck, the scripts that built them, and the submitted deliverables (`livrables/` = deliverables). `PlayRadar-site-et-presentation/` (and its `.zip`) is the same prototype + deck packaged for submission. |
+| **Objective 3** — first app | `objectif3-next/` | Next.js / React version (Home, Search, Game, Wishlist + mock REST API). See [`objectif3-next/README.md`](objectif3-next/README.md). |
+| **Objective 4** — final app | `client/` + `server/` (repository root) | The current React + Vite front-end and Node/Express back-end described below. |
 
 ### Final deliverables
 
@@ -20,6 +22,8 @@ The repository holds the whole project, one folder per stage:
 | Source code — back-end | `server/` (Node.js + Express, data persisted in `server/data/state.json`) |
 | Demo video with English voice-over and captions (front-end ⇄ back-end ⇄ data, 2 min 03) | `livrables/Groupe9_Projet_Web_Demo.mp4` |
 | Project presentation (PowerPoint, English, 12 slides with speaker notes) | `livrables/Groupe9_Projet_Web_Presentation.pptx` |
+| GitHub repository (full source code) | https://github.com/Ahmed-Mnasri1/PlayRadar |
+| **All three in one archive** (demo video, presentation, GitHub link) | `livrables/Groupe9_Projet_Web_Final_Deliverables.zip` |
 
 ## 1. Technologies
 
@@ -89,17 +93,17 @@ Optional configuration: copy `server/.env.example` to `server/.env` (port, refre
 
 **Prototype and slide deck** (static, no install needed): open `prototype/index.html` or `presentation/index.html` in a browser. The scripts that produced them live in `tools/` (`cd tools && npm install`, then `npm run games` to fetch Steam data and covers, `npm run icons`, `npm run shots` for the deck screenshots, `npm run pdf` to export the deck to `livrables/`).
 
-**Objectif 3 Next.js app** (separate install): `cd objectif3-next && npm install && npm run dev` → http://localhost:3000 (`npm test`, `npm run build`, `npm run data:export` to regenerate `data/games.json` from the prototype).
+**Objective 3 Next.js app** (separate install): `cd objectif3-next && npm install && npm run dev` → http://localhost:3000 (`npm test`, `npm run build`, `npm run data:export` to regenerate `data/games.json` from the prototype).
 
 ## 5. Project structure
 
 ```
 prototype/              clickable HTML/CSS/JS design prototype (French), 4 pages
 presentation/           slide deck (GSAP + three.js)
-livrables/              deliverables: Objectif 2 deck (PDF), Objectif 3 app (zip), final presentation (pptx), demo video (mp4)
+livrables/              deliverables: Objective 2 deck (PDF), Objective 3 app (zip), final presentation (pptx), demo video (mp4), final deliverables (zip)
 tools/                  Steam data fetch, icons, screenshots, PDF export for the prototype and deck
 PlayRadar-site-et-presentation/  prototype + deck packaged for submission (also zipped)
-objectif3-next/         Objectif 3: Next.js app (app/, lib/, data/, public/, tests/)
+objectif3-next/         Objective 3: Next.js app (app/, lib/, data/, public/, tests/)
 server/
   src/index.js          entry point
   src/api.js            REST routes + SSE (/api/events)
@@ -169,7 +173,7 @@ npm run import:games -w server -- --count 500   # ≈25 min the first time, inst
 
 Tested in Chrome and Edge (headless) at 375 px, 820 px and 1440 px: no horizontal scrolling, all pages load, my-list CRUD round-trips to the server, keyboard search works.
 
-## 8. Objectif 4 — what was finalised and optimised
+## 8. Objective 4 — what was finalised and optimised
 
 | Area | What changed |
 |---|---|
@@ -207,5 +211,5 @@ Tested in Chrome and Edge (headless) at 375 px, 820 px and 1440 px: no horizonta
 * Covers are the Steam snapshot taken for the prototype; the GTA V cover carries French text.
 * Imported games are PC (Steam) only. Their price history starts the day PlayRadar first saw them, and their *all-time low* / buy-or-wait verdict appear only once gg.deals provides the real historical low (needs `GGDEALS_API_KEY`).
 * gg.deals' free tier allows 1000 games per hour: with ≈500 games, keyshop prices are refreshed about every 35 minutes (Steam prices every 10 minutes). Your gg.deals account e-mail must be confirmed, otherwise the API answers *HTTP 400: You need to confirm your email address* (shown in the status).
-* The prototype and the deck are in French; the application is in English.
+* The Objective 2 prototype and its animated deck, and the Objective 3 Next.js app, have a French interface; the final application, the final presentation and the demo video are in English.
 * Firefox and Safari were not tested (not installed on the test machine); Chrome and Edge were.
