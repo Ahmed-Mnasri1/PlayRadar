@@ -59,7 +59,7 @@ La liste permet d’ajouter/retirer un jeu, de définir une cible de prix et de 
 L’application Next.js doit être servie par Node.js. **Ne pas ouvrir `app/page.js` ou un fichier de l’application dans le navigateur** : le serveur gère les routes et l’API.
 
 1. Installer **Node.js 20.9+** et npm.
-2. Depuis le dossier racine du dépôt, ouvrir un terminal et exécuter :
+2. Depuis le dossier `objectif3-next/` du dépôt, ouvrir un terminal et exécuter :
 
    ```bash
    npm install
@@ -158,14 +158,14 @@ Pour servir ensuite la version de production, après le build :
 npm run start
 ```
 
-Les outils de génération de données Steam, de captures et de PDF se trouvent dans `tools/`. Pour la vue d’ensemble et les commandes rapides, revenir au [README](README.md).
+Les outils de génération de données Steam, de captures et de PDF se trouvent dans `../tools/`. Pour la vue d’ensemble du dépôt, revenir au [README principal](../README.md).
 
 ## 📁 Livrables associés
 
-- [Application Next.js — archive Objectif 03](livrables/Groupe9_Projet_Web_Objectif3.zip)
-- [Présentation PDF — Objectif 02](livrables/Groupe9_Projet_Web_Objectif2.pdf)
-- [Présentation animée](presentation/index.html)
-- [Prototype HTML](prototype/index.html)
+- [Application Next.js — archive Objectif 03](../livrables/Groupe9_Projet_Web_Objectif3.zip)
+- [Présentation PDF — Objectif 02](../livrables/Groupe9_Projet_Web_Objectif2.pdf)
+- [Présentation animée](../presentation/index.html)
+- [Prototype HTML](../prototype/index.html)
 - [Rapport Phase 3 et checklist](PHASE-3-REPORT.md)
 
 ---

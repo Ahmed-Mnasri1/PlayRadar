@@ -4,7 +4,13 @@ Projet Web · SUP'COM 2026–2027 · **Groupe 9** — Ahmed Mnasri and Yessine R
 
 PlayRadar compares video game prices across **official stores** (prices depend on the buyer's **region**) and **key shops** (one **global** price, whatever the region). Everything is displayed in **US dollars**, and prices update **automatically** while you watch. The UI is in English. Inspired by [SteamDB](https://steamdb.info/) (regional prices, price history, price-change feed) and [gg.deals](https://gg.deals/) (official stores vs. keyshops, historical lows, verdict).
 
-The repository holds the web application (`client/` + `server/`), the clickable design prototype it was built from (`prototype/`) and the presentation deck (`presentation/`).
+The repository holds the whole project, one folder per stage:
+
+| Stage | Folder | What it is |
+|---|---|---|
+| **Objectif 2** — design | `prototype/`, `presentation/`, `tools/`, `livrables/` | Clickable HTML/CSS/JS prototype (French), slide deck, the scripts that built them, and the submitted deliverables. `PlayRadar-site-et-presentation/` (and its `.zip`) is the same prototype + deck packaged for submission. |
+| **Objectif 3** — first app | `objectif3-next/` | Next.js / React version (Home, Search, Game, Wishlist + mock REST API). See [`objectif3-next/README.md`](objectif3-next/README.md). |
+| **Objectif 4** — final app | `client/` + `server/` (repository root) | The current React + Vite front-end and Node/Express back-end described below. |
 
 ## 1. Technologies
 
@@ -74,6 +80,8 @@ Optional configuration: copy `server/.env.example` to `server/.env` (port, refre
 
 **Prototype and slide deck** (static, no install needed): open `prototype/index.html` or `presentation/index.html` in a browser. The scripts that produced them live in `tools/` (`cd tools && npm install`, then `npm run games` to fetch Steam data and covers, `npm run icons`, `npm run shots` for the deck screenshots, `npm run pdf` to export the deck to `livrables/`).
 
+**Objectif 3 Next.js app** (separate install): `cd objectif3-next && npm install && npm run dev` → http://localhost:3000 (`npm test`, `npm run build`, `npm run data:export` to regenerate `data/games.json` from the prototype).
+
 ## 5. Project structure
 
 ```
@@ -81,6 +89,8 @@ prototype/              clickable HTML/CSS/JS design prototype (French), 4 pages
 presentation/           slide deck (GSAP + three.js)
 livrables/              submitted deliverables (deck as PDF, zipped prototype + deck)
 tools/                  Steam data fetch, icons, screenshots, PDF export for the prototype and deck
+PlayRadar-site-et-presentation/  prototype + deck packaged for submission (also zipped)
+objectif3-next/         Objectif 3: Next.js app (app/, lib/, data/, public/, tests/)
 server/
   src/index.js          entry point
   src/api.js            REST routes + SSE (/api/events)
@@ -150,7 +160,36 @@ npm run import:games -w server -- --count 500   # ≈25 min the first time, inst
 
 Tested in Chrome and Edge (headless) at 375 px, 820 px and 1440 px: no horizontal scrolling, all pages load, my-list CRUD round-trips to the server, keyboard search works.
 
-## 8. Known limits / next steps
+## 8. Objectif 4 — what was finalised and optimised
+
+| Area | What changed |
+|---|---|
+| **Components & structure** | `ui.jsx` (15 components in one file) split into one file per component; `layout/` folder; `hooks/` (`useApp`, `useApi`, `useDocumentTitle`); `context/`; `assets/` for fonts and icons. |
+| **Routing** | All pages lazy-loaded with `React.lazy` + `Suspense` (skeleton fallback); `ErrorBoundary` per route; the hero search now navigates inside the app instead of reloading the page. |
+| **Dynamic data** | "My list", target prices and alert preferences moved from localStorage to a REST API with create / read / update / delete, validation (422/404/409) and tests. The UI updates optimistically and re-syncs with the server on failure. |
+| **UX** | Skeleton loaders shaped like the real content, spinners on buttons, error states with "Try again", page transitions (respecting *reduced motion*), release/pre-order alerts, alert preferences that actually work. |
+| **Accessibility** | `--ink-3` text colour raised to pass WCAG AA (4.49:1 → 5.25:1 on panels); search box follows the ARIA combobox pattern (keyboard ↑/↓/Enter/Esc); heading order fixed; icon-only buttons labelled; form errors linked with `aria-describedby`; screen-reader text for struck-out prices. |
+| **Performance** | Images converted to WebP with 150px/960px variants and `srcset` (5.8 MB → 2.0 MB on disk; Elden Ring hero 204 KB → 39 KB, 12 KB on mobile); image proxy for the 500 imported games; server-side search and paging (pages never download the whole catalog); gzip on the server; 1-year immutable cache for fingerprinted assets; vendor chunk; preloaded fonts; LCP image with `fetchpriority="high"`; `robots.txt`. |
+| **Catalog** | 14 → 514 games imported from Steam's charts, live prices only, refreshed weekly (see *Importing hundreds of games*). Default sort: Steam popularity. gg.deals' cheapest official store is shown as *Best retail store* when it beats Steam. |
+| **Tests & tooling** | 21 server tests (node:test) + 14 client tests (Vitest + Testing Library); ESLint + Prettier clean; git repository with one commit per feature. |
+| **Bug fix** | Pages kept in the browser's back/forward cache kept their live-update connection open; after ~5 page loads the site stopped responding. The stream is now closed on `pagehide` and reopened on `pageshow`. |
+| **Code quality** | ESLint (recommended + React + hooks rules) and Prettier configured for client and server, both clean; dead code removed. |
+
+**Lighthouse** (mobile, simulated slow 4G, production build served by `npm start`):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Home — before | 54 | 96 | 100 | 92 | 4.7 s | 0.54 |
+| Home — after | **95** | **100** | 100 | **100** | 2.8 s | 0 |
+| Game page — before | 44 | 92 | 100 | 92 | 5.3 s | 0.54 |
+| Game page — after | **95** | **100** | 100 | **100** | 2.8 s | 0 |
+| Search / My list / Changes / Contact — after | 92 / 96 / 97 / 98 | 100 | 100 | 100 | ≤ 3.3 s | ≤ 0.03 |
+| **With 514 games** — Home / Search / Game (Steam import) / My list / Changes | 95 / 94 / 96 / 96 / 97 | 100 | 100 | 100 | ≤ 3.1 s | ≤ 0.04 |
+
+JavaScript: one 255 KB bundle → 50 KB app + 164 KB vendor (cached separately) + one 0.4–24 KB chunk per page.
+Tested in Chrome and Edge (headless) at 375 px, 820 px and 1440 px: no horizontal scrolling, all pages load, my-list CRUD round-trips to the server, keyboard search works.
+
+## 9. Known limits / next steps
 
 * Only Steam (and optionally gg.deals) are live; other stores need their own provider.
 * Steam regional prices are for comparison: you can only buy at the price of your own account's region.

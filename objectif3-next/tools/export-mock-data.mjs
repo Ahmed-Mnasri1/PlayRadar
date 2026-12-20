@@ -15,7 +15,7 @@ const context = {
 vm.createContext(context);
 
 for (const filename of ["steam-data.js", "data.js"]) {
-  const source = await readFile(path.join(root, "prototype", "assets", "js", filename), "utf8");
+  const source = await readFile(path.join(root, "..", "prototype", "assets", "js", filename), "utf8");
   vm.runInContext(source, context, { filename });
 }
 

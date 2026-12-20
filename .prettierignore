@@ -1,0 +1,14 @@
+dist
+node_modules
+prototype
+presentation
+tools
+livrables
+server/data
+package-lock.json
+*.md
+server/src/catalog.json
+server/src/catalog.imported.json
+objectif3-next
+PlayRadar-site-et-presentation
+.next
