@@ -1,0 +1,10 @@
+PlayRadar - Groupe 9
+
+1. Dezippez ce dossier.
+2. Prototype : double-cliquez sur prototype/index.html (Chrome ou Edge).
+   Pages : index.html (accueil), recherche.html, jeu.html (fiche GTA V), liste.html.
+   Touche W : bascule wireframe / haute fidelite.
+3. Presentation : double-cliquez sur presentation/index.html, touche F pour le plein ecran.
+
+Gardez les dossiers "assets" a cote des fichiers .html : ils contiennent le design
+(CSS, polices, scripts, jaquettes et images des jeux).
